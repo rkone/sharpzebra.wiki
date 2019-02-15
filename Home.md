@@ -3,22 +3,20 @@
 1. Install a Zebra Printer so it's accessible on your Print Queue (we're going to assume the name of your printer is **ZDesigner S4M-203dpi ZPL**).
 2. Add a reference to the SharpZebra libraries to your project
 3. Write the code below to print a label into a class
-4. Run the code
+4. Run the code:
+~~~~
+PrinterSettings ps = new PrinterSettings();
+ps.PrinterName = "ZDesigner S4M-203dpi ZPL";
+ps.Width = 203 * 4;
+ps.Length = 203 * 6;
+ps.Darkness = 30;
 
-    PrinterSettings ps = new PrinterSettings();
-    ps.PrinterName = "ZDesigner S4M-203dpi ZPL";
-    ps.Width = 203 * 4;
-    ps.Length = 203 * 6;
-    ps.Darkness = 30;
-    
-    List<byte> page = new List<byte>();
-    page.AddRange(ZPLCommands.ClearPrinter(ps));
-    page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZebraFont.STANDARD_NORMAL, 15, "Hello World!"));
-    page.AddRange(ZPLCommands.PrintBuffer(1));
-    new SpoolPrinter(ps).Print(page.ToArray());
-
-
-
+List<byte> page = new List<byte>();
+page.AddRange(ZPLCommands.ClearPrinter(ps));
+page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZebraFont.STANDARD_NORMAL, 15, 10, "Hello World!"));
+page.AddRange(ZPLCommands.PrintBuffer(1));
+new SpoolPrinter(ps).Print(page.ToArray());
+~~~~
 Broken down:
 
     PrinterSettings ps = new PrinterSettings();
@@ -38,7 +36,7 @@ An easy way to build labels (the "page" variable in this case) is to store them 
 The sample printer in this example supports ZPL, so the (more robust) ZPLCommands class is used to generate the label. The first item to add to you your label is always the ClearPrinter command. This adds commands to initialize your printer and sets any configuration you've changed through the PrinterSettings variable.
 
 
-    page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZebraFont.STANDARD_NORMAL, 15, "Hello World!"));
+    page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZebraFont.STANDARD_NORMAL, 15, 10, "Hello World!"));
 
 Now ZPLCommands are used to add content to the label. This is telling the printer to add "Hello World!" in the standard printer font, 15 pixels high, 10 pixels from the left of the label and 150 pixels down the label.
 
