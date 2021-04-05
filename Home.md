@@ -13,7 +13,7 @@ ps.Darkness = 30;
 
 List<byte> page = new List<byte>();
 page.AddRange(ZPLCommands.ClearPrinter(ps));
-page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZebraFont.STANDARD_NORMAL, 15, 10, "Hello World!"));
+page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZPLFont.STANDARD_SCALABLE, 15, 10, "Hello World!"));
 page.AddRange(ZPLCommands.PrintBuffer(1));
 new SpoolPrinter(ps).Print(page.ToArray());
 ~~~~
@@ -36,7 +36,7 @@ An easy way to build labels (the "page" variable in this case) is to store them 
 The sample printer in this example supports ZPL, so the (more robust) ZPLCommands class is used to generate the label. The first item to add to you your label is always the ClearPrinter command. This adds commands to initialize your printer and sets any configuration you've changed through the PrinterSettings variable.
 
 
-    page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZebraFont.STANDARD_NORMAL, 15, 10, "Hello World!"));
+    page.AddRange(ZPLCommands.TextWrite(10, 150, ElementDrawRotation.NO_ROTATION, ZPLFont.STANDARD_SCALABLE, 15, 10, "Hello World!"));
 
 Now ZPLCommands are used to add content to the label. This is telling the printer to add "Hello World!" in the standard printer font, 15 pixels high, 10 pixels from the left of the label and 150 pixels down the label.
 
